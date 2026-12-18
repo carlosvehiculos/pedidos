@@ -46,6 +46,8 @@ section{max-width:1400px;margin:0 auto;padding:16px}
 .cl input{width:28px;height:28px;min-height:0;accent-color:var(--red);flex:none;margin:2px 0 0}
 .cl b{display:block;font-size:19px;line-height:1.25}
 .cl span{display:block;font-size:17px}
+.cl .ropa{color:light-dark(#5c5c5c,#a9a9a9)}
+.cl .vinilo{color:light-dark(#a8324a,#e08a9a)}
 .cl.done{opacity:.45}
 .cl.done b,.cl.done span{text-decoration:line-through}
 .pick{margin-top:28px;border-top:4px solid var(--ink);padding-top:8px}

@@ -1,6 +1,6 @@
 // Guarda la app en el dispositivo para que funcione sin conexión.
 // Si cambias algún archivo de la app, sube el número de versión para que se actualice.
-const CACHE = 'pedidos-v2';
+const CACHE = 'pedidos-v3';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'vendor/qrcode.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

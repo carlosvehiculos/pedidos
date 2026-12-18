@@ -120,7 +120,7 @@ function drawList() {
   $('l-clients').innerHTML = o.length ? o.map(c => {
     const k = key(c), d = done.includes(k);
     const merged = []; c.items.forEach(it => { const f = merged.find(x => x.p == it.p && x.s == it.s); if (f) f.q += it.q; else merged.push({ ...it }); });
-    return `<label class="cl${d ? ' done' : ''}"><input type="checkbox" data-k="${esc(k)}"${d ? ' checked' : ''}><div><b>${esc(c.name || 'Sin nombre')}</b>${merged.map(it => `<span>${esc(label(it))}</span>`).join('')}</div></label>`;
+    return `<label class="cl${d ? ' done' : ''}"><input type="checkbox" data-k="${esc(k)}"${d ? ' checked' : ''}><div><b>${esc(c.name || 'Sin nombre')}</b>${merged.map(it => `<span class="${prod(it.p).z ? 'ropa' : 'vinilo'}">${esc(label(it))}</span>`).join('')}</div></label>`;
   }).join('') : '<p class="empty">No hay pedidos.<br>Apúntalos en el ordenador y escanea el QR.</p>';
   // resumen por producto, en el orden de la tabla
   const tot = {};
