@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedidos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <strong class="logo">Pedidos</strong>
+  <nav class="seg" role="tablist">
+    <button role="tab" id="t-edit" data-view="edit">Apuntar</button>
+    <button role="tab" id="t-list" data-view="list">Lista</button>
+  </nav>
+</header>
+
+<section id="edit" hidden>
+  <div class="tools">
+    <button class="btn red" id="b-qr">Pasar al móvil</button>
+    <button class="btn" id="b-prod">Productos</button>
+    <button class="btn" id="b-new">Nueva tanda</button>
+    <span class="stat" id="e-stat"></span>
+  </div>
+  <p class="help">Una fila por cliente. Elige la talla en la columna de cada prenda; si pide otra igual o de otra talla, pulsa el <b class="plus">+</b> de la casilla. En los vinilos eliges cuántos.</p>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+  <button class="ghost" id="b-row">+ Añadir cliente</button>
+</section>
+
+<section id="list" hidden>
+  <div class="prog"><span id="l-stat"></span><div class="track"><div id="l-bar"></div></div></div>
+  <div id="l-clients"></div>
+  <div class="pick">
+    <h2>Para coger del almacén</h2>
+    <div id="l-pick"></div>
+  </div>
+</section>
+
+<dialog id="d-qr">
+  <h2>Escanéalo con el móvil</h2>
+  <p class="sub" id="q-sub"></p>
+  <canvas id="q-canvas" width="600" height="600"></canvas>
+  <p class="warn" id="q-warn" hidden></p>
+  <div class="row">
+    <button class="btn" id="q-pin">Cambiar PIN</button>
+    <button class="btn" id="q-copy">Copiar enlace</button>
+    <button class="btn dark" id="q-close">Cerrar</button>
+  </div>
+</dialog>
+
+<dialog id="d-prod">
+  <h2>Productos</h2>
+  <p class="sub">Los cambios se guardan solos. Las columnas de la tabla siguen este orden.</p>
+  <div id="p-list"></div>
+  <button class="ghost" id="p-add">+ Añadir producto</button>
+  <div class="row"><button class="btn dark" id="p-close">Listo</button></div>
+</dialog>
+
+<dialog id="d-pin">
+  <form id="pin-form" method="dialog">
+    <h2 id="pin-title">PIN</h2>
+    <p class="sub" id="pin-sub"></p>
+    <input id="pin-in" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" minlength="4" maxlength="8" placeholder="••••" aria-label="PIN">
+    <p class="warn" id="pin-err" hidden></p>
+    <div class="row">
+      <button class="btn" type="button" id="pin-cancel">Cancelar</button>
+      <button class="btn red" type="submit" id="pin-ok">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
