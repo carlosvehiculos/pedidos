@@ -3,6 +3,7 @@
 // los pedidos viajan dentro del QR, en la parte del enlace que va detrás de "#".
 'use strict';
 
+const VERSION = 4; // súbelo junto con el de sw.js
 const SZ = ['S', 'M', 'L', 'XL', 'XXL'];
 const DEFAULT_PRODUCTS = [
   ['sud', 'Sudadera', 1],
@@ -316,4 +317,5 @@ async function receive() {
 addEventListener('hashchange', async () => { await receive(); show(view); });
 (async () => { await receive(); show(view); })();
 
+document.querySelectorAll(".ver").forEach(p => p.textContent = "Versión " + VERSION);
 if ('serviceWorker' in navigator && (location.protocol == 'https:' || location.hostname == 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});

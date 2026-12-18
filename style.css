@@ -44,8 +44,9 @@ section{max-width:1400px;margin:0 auto;padding:16px}
 #l-bar{height:100%;background:var(--red);width:0}
 .cl{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .cl input{width:28px;height:28px;min-height:0;accent-color:var(--red);flex:none;margin:2px 0 0}
-.cl b{display:block;font-size:19px;line-height:1.25}
+.cl b{display:block;font-size:19px;line-height:1.25;color:light-dark(#c8001f,#ff4d6a);margin-bottom:2px}
 .cl span{display:block;font-size:17px}
+.cl span::before{content:"- "}
 .cl .ropa{color:light-dark(#5c5c5c,#a9a9a9)}
 .cl .vinilo{color:light-dark(#a8324a,#e08a9a)}
 .cl.done{opacity:.45}
@@ -70,3 +71,4 @@ dialog h2{margin:0 0 4px;font-size:24px}
 #pin-in{width:100%;font-size:32px;letter-spacing:.4em;text-align:center;font-weight:800}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;font-weight:600;z-index:20;max-width:90vw;border-left:6px solid var(--red)}
 @media(max-width:600px){.seg button{padding:8px 12px}.stat{margin-left:0;width:100%}}
+.ver{color:var(--mut);font-size:13px;text-align:center;margin-top:24px}
